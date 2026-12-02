@@ -52,6 +52,9 @@ func toCamelCase(s string) string {
 			}
 			first = false
 			upper = false
+		case s[i] >= '0' && s[i] <= '9':
+			chars = append(chars, rune(s[i]))
+			upper = false
 		case s[i] == 45:
 			upper = true
 		case s[i] == 95:
@@ -93,6 +96,8 @@ func toPackageName(s string) string {
 		case s[i] >= 65 && s[i] <= 90:
 			chars = append(chars, rune(s[i]+32))
 		case s[i] >= 97 && s[i] <= 122:
+			chars = append(chars, rune(s[i]))
+		case len(chars) > 0 && s[i] >= '0' && s[i] <= '9':
 			chars = append(chars, rune(s[i]))
 		}
 	}
